@@ -10,7 +10,7 @@ StripBeam is a free Android remote for red, green, and blue (RGB) LED strips. It
 
 [![Download Android APK](docs/download-apk.svg)](https://github.com/Prathmesh333/stripbeam/releases/latest/download/StripBeam.apk)
 
-[Download the APK from the repository](StripBeam.apk) or [view release notes and checksums](https://github.com/Prathmesh333/stripbeam/releases/latest). This repository is private. Sign in to a GitHub account with access before downloading.
+Use the button above to download the latest signed APK. No GitHub account is required. You can also [download the copy stored in the repository](https://github.com/Prathmesh333/stripbeam/raw/refs/heads/main/StripBeam.apk) or [view the release notes and checksum](https://github.com/Prathmesh333/stripbeam/releases/latest).
 
 Open the APK on your Android phone to install it. If an earlier debug build is installed, Android requires you to remove that build before installing the signed release. Removing the debug build clears its settings.
 

@@ -6,6 +6,14 @@ StripBeam is a free Android remote for red, green, and blue (RGB) LED strips. It
 
 **Why StripBeam?** “Strip” identifies the lights. “Beam” refers to the infrared signal from the phone to the strip's receiver.
 
+## Download
+
+[![Download Android APK](docs/download-apk.svg)](https://github.com/Prathmesh333/stripbeam/releases/latest/download/StripBeam.apk)
+
+[View release notes and checksums](https://github.com/Prathmesh333/stripbeam/releases/latest). This repository is private. Sign in to a GitHub account with access before downloading.
+
+Open the APK on your Android phone to install it. If an earlier debug build is installed, Android requires you to remove that build before installing the signed release. Removing the debug build clears its settings.
+
 ## What it controls
 
 - Turn the strip on or off.
@@ -48,7 +56,7 @@ Enable USB debugging on the phone. Connect the phone to the computer and approve
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-StripBeam replaces earlier Plain LED builds signed with the same key. The Android package ID remains `app.plainled.remote`, so a compatible update keeps the selected profile.
+Install debug builds over a build signed with the same debug key to keep your settings. For a regular installation, use the signed APK above.
 
 ## Preview and test the interface
 
@@ -66,3 +74,7 @@ Run `npm test` for the IR command tests. With the preview server running, run `n
 ## Credits
 
 StripBeam uses the NEC encoder from [BeamBlaster](https://github.com/SaugatEDITH/BeamBlaster) under its [MIT license](android/LICENSE). Remote profile commands come from the [WLED IR code tables](https://github.com/wled/WLED/blob/main/wled00/ir_codes.h).
+
+## License
+
+The [StripBeam Personal Use License](LICENSE.txt) permits free personal use. Repackaging, redistribution, resale, and app-store uploads require written permission. You can share the link to the official release. The BeamBlaster encoder retains its MIT license.

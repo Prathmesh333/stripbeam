@@ -1,0 +1,32 @@
+StripBeam Personal Use License
+
+Copyright (c) 2026 StripBeam copyright holders.
+All rights reserved except for the permissions below.
+
+1. Scope
+This license applies to copyrightable StripBeam material owned by the
+StripBeam copyright holders, including the original app code, interface,
+artwork, and documentation. Third-party material keeps its own license.
+
+2. Personal use
+You may download, install, and use the official StripBeam APK for personal,
+noncommercial purposes. You may inspect the source code and build or modify
+it for your own private, noncommercial use.
+
+3. Distribution
+You may share a link to an official StripBeam release. You may not
+redistribute, repackage, sell, sublicense, or publish StripBeam or a modified
+copy of its covered material without prior written permission from the
+applicable copyright holders. This restriction applies to free and paid
+app-store listings. This license grants no right to use StripBeam branding
+to present another product as an official release.
+
+4. Third-party material and legal rights
+The BeamBlaster NEC encoder remains under its MIT license. See android/LICENSE
+in the source repository and BeamBlaster-MIT.txt in the APK's legal assets.
+This license does not limit rights granted under third-party licenses or
+rights that applicable law does not permit a license to restrict.
+
+5. Warranty
+StripBeam is provided as is, without warranties, to the extent permitted
+by applicable law.

@@ -1,4 +1,4 @@
-<img src="web/logo.svg" width="72" alt="StripBeam RGB logo">
+<img src="web/logo.svg" width="72" alt="StripBeam IR Beacon logo">
 
 # StripBeam
 

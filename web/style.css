@@ -1,9 +1,10 @@
 :root {
   color-scheme: dark;
-  --background: #111419;
-  --surface: #1b2028;
-  --key: #232a33;
-  --edge: #363e49;
+  --background: #000;
+  --surface: #151515;
+  --key: #1d1d1d;
+  --edge: #444;
+  --glass-tint: #ffffff0c;
   --text: #f5f6f8;
   --muted: #b8c1ce;
   --accent: #a5f1bd;
@@ -109,20 +110,7 @@ summary { font-size: .9375rem; color: var(--muted); cursor: pointer; min-height:
   .native-remote .effects .key, .native-remote .loop { min-height: clamp(54px, 7.5svh, 72px); }
 }
 
-/* Black stays flat between controls. Highlights are confined to the glass surfaces. */
-:root {
-  --background: #000;
-  --surface: #151515;
-  --key: #1d1d1d;
-  --edge: #444;
-  --glass-tint: #ffffff0c;
-}
-:root[data-appearance="graphite"] {
-  --background: #13171b;
-  --surface: #232a30;
-  --key: #293138;
-  --edge: #53606a;
-}
+/* Keep highlights on the glass surfaces. */
 .key:not([data-command="on"]), .profile-field select {
   background-image: linear-gradient(170deg, #ffffff16, transparent 67%);
   box-shadow: inset 0 1px #ffffff20, inset 0 -1px #0008;
@@ -134,24 +122,3 @@ summary { font-size: .9375rem; color: var(--muted); cursor: pointer; min-height:
 }
 .key.sent { box-shadow: inset 0 0 0 1px var(--accent), inset 0 1px #ffffff38; }
 .key[data-command="on"].sent { box-shadow: inset 0 0 0 2px var(--on-accent); }
-.appearance {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  margin-top: 10px; color: var(--muted); min-height: 48px; font-size: .875rem;
-}
-.appearance label { flex: 1; min-height: 48px; display: flex; align-items: center; cursor: pointer; }
-.appearance input {
-  appearance: none; position: relative; width: 48px; height: 48px;
-  margin: 0; cursor: pointer; color: var(--muted); touch-action: manipulation;
-}
-.appearance input::before, .appearance input::after {
-  position: absolute; content: ''; top: 50%; transform: translateY(-50%);
-}
-.appearance input::before {
-  inset-inline: 1px; height: 25px; border-radius: 16px; border: 1px solid var(--edge);
-  background: var(--surface);
-}
-.appearance input::after {
-  inset-inline-start: 5px; width: 17px; height: 17px; border-radius: 50%; background: currentColor;
-}
-.appearance input:checked::before { background: var(--accent); border-color: var(--accent); }
-.appearance input:checked::after { inset-inline-start: 26px; background: var(--on-accent); }

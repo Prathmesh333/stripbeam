@@ -130,19 +130,10 @@ test('colour loop spends tall-screen space and stops when the app pauses', async
   expect(await page.evaluate(() => window.sentCodes.slice(2))).toEqual(['00F720DF', '00F740BF']);
 });
 
-test('AMOLED starts black and remembers a switch to graphite', async ({ page }) => {
-  await page.setViewportSize({ width: 400, height: 845 });
+test('true black remains active with a saved graphite preference', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('led-appearance', 'graphite'));
   await page.goto('/');
-  const appearance = page.getByRole('switch', { name: 'AMOLED black' });
-  const root = page.locator('html');
-  await expect(appearance).toBeChecked();
-  await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.getByRole('switch', { name: 'AMOLED black' })).toHaveCount(0);
   await expect(command(page, 'red')).toHaveCSS('background-image', /linear-gradient/);
-  await appearance.focus();
-  await page.keyboard.press('Space');
-  await expect(root).toHaveCSS('background-color', 'rgb(19, 23, 27)');
-  await page.reload();
-  await expect(appearance).not.toBeChecked();
-  await appearance.check();
-  await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 });

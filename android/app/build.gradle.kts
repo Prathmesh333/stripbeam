@@ -7,8 +7,8 @@ android {
         applicationId = "app.plainled.remote"
         minSdk = 24
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.3.3"
+        versionCode = 7
+        versionName = "0.3.4"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

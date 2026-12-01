@@ -11,7 +11,7 @@ StripBeam is a free Android remote for red, green, and blue (RGB) LED strips. It
 - Turn the strip on or off.
 - Increase or decrease brightness.
 - Select colours and effects from the remote profile.
-- Turn off **AMOLED black** to use the graphite theme. The app saves your choice.
+- Use the remote with a true-black background and glass-style buttons.
 - Use **Colour loop** to cycle through seven colours. Tap the button again to stop the loop. A manual command also stops the loop.
 
 ## Compatibility

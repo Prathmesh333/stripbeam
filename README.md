@@ -1,52 +1,68 @@
-# Plain LED
+<img src="web/logo.svg" width="72" alt="StripBeam RGB logo">
 
-An ad-free, offline Android LED strip remote, with a browser UI preview. No accounts, billing, advertising libraries or network permission. The native app reuses BeamBlaster's MIT-licensed NEC encoder; its licence is in `android/LICENSE`.
+# StripBeam
 
-## Use the phone app
+StripBeam is a free Android remote for red, green, and blue (RGB) LED strips. It sends infrared (IR) commands through the phone's built-in IR emitter. The app works offline and has no ads, accounts, or subscriptions.
 
-Connect an Android phone with USB debugging enabled and approve this computer. Run:
+**Why StripBeam?** “Strip” identifies the lights. “Beam” refers to the infrared signal from the phone to the strip's receiver.
+
+## What it controls
+
+- Turn the strip on or off.
+- Increase or decrease brightness.
+- Select colours and effects from the remote profile.
+- Turn off **AMOLED black** to use the graphite theme. The app saves your choice.
+- Use **Colour loop** to cycle through seven colours. Tap the button again to stop the loop. A manual command also stops the loop.
+
+## Compatibility
+
+Use an Android phone running Android 7.0 or later with a built-in IR emitter. The strip must have a compatible IR receiver. StripBeam includes two 24-key RGB profiles, a 40-key RGB profile, and a 44-key RGB profile. Available controls depend on the profile and the receiver.
+
+StripBeam sends one-way IR signals. The app cannot identify the receiver or confirm that the strip received a command. Bluetooth, Wi-Fi, USB control, and microphone modes are outside the current feature set.
+
+## Use the app
+
+1. Select the profile that matches your remote.
+2. Point the phone's IR emitter at the strip's receiver.
+3. Tap **On**.
+4. Tap a colour to check the response.
+
+If the strip does not respond, move the phone closer to the receiver. For a 24-key remote, try the alternate profile. During **Colour loop**, keep the phone pointed at the receiver.
+
+## Build and install
+
+Install JDK 21, Android SDK Platform 35, Android SDK Build Tools 35.0.0, and Android Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME`, or configure the SDK and Gradle JDK in Android Studio. Open the `android` directory in Android Studio.
+
+From the repository root, build the debug APK on Windows:
 
 ```powershell
-. .\scripts\android-env.ps1
-.\scripts\build-android.ps1
-adb install -r .\android\app\build\outputs\apk\debug\app-debug.apk
-adb shell am start -n app.plainled.remote/.MainActivity
+cd android
+.\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-Select the profile matching your physical remote. Point the phone's emitter at the LED receiver, tap On, then Red. Try the alternate 24-key profile or the 44-key profile if needed. Transmission does not confirm the strip received the signal. The phone must have a real IR emitter; Android checks it at runtime. No pairing or IR scanning is involved.
+On macOS or Linux, run `./gradlew testDebugUnitTest assembleDebug` from the `android` directory.
 
-The app has power, relative brightness, named colours and the effects provided by the selected controller. The selected profile persists on the device. DIY keys recall colours already stored in a 44-key controller. Open More controls in the 44-key profile to find RGB adjustments, speed controls and DIY keys.
+Enable USB debugging on the phone. Connect the phone to the computer and approve the debugging prompt. From the `android` directory, install the APK:
 
-## Browser preview
+```sh
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
-```powershell
+StripBeam replaces earlier Plain LED builds signed with the same key. The Android package ID remains `app.plainled.remote`, so a compatible update keeps the selected profile.
+
+## Preview and test the interface
+
+From the repository root, install the development dependencies and start the preview:
+
+```sh
+npm ci
 npm start
 ```
 
-Open http://localhost:4173. A normal browser cannot use the phone's internal IR blaster. Installing a browser shortcut does not add this capability. Only the packaged Android app provides the native bridge. The preview server is for a trusted local network; it has no authentication. Stop it with Ctrl+C when finished.
+Open [localhost:4173](http://localhost:4173). The browser preview cannot send infrared signals.
 
-## Build on another machine
+Run `npm test` for the IR command tests. With the preview server running, run `npm run test:ui` for interface tests in Microsoft Edge.
 
-Install JDK 21, Android SDK Platform 35, Build Tools 35.0.0 and Platform Tools. Set JAVA_HOME and ANDROID_HOME, or open the android directory in Android Studio and select the installed SDK and JDK 21 for Gradle. From the android directory, run gradlew.bat assembleDebug on Windows or bash gradlew assembleDebug on macOS/Linux.
+## Credits
 
-## Local Windows setup on D:
-
-Run `scripts/open-studio.ps1` to open the native project. Android Studio is in `D:\Android\android-studio`; SDK, JDK 21, Gradle cache, Android user data and Studio caches/configuration are under `D:\Android`. Studio uses its bundled JBR 25; the project's Gradle build uses JDK 21 for Gradle 8.11 compatibility. Existing global JAVA_HOME is not replaced.
-
-## Verification
-
-```powershell
-npm test
-npm run test:ui
-.\scripts\build-android.ps1
-```
-
-Run `npm ci` before running UI tests. UI tests use the installed Microsoft Edge and a running `npm start` server. Native unit tests check NEC encoding. Physical IR and profile compatibility need testing against your strip; automated browser mocks cannot verify hardware.
-
-See `GITHUB_COMPARISON.md` for the choice of upstream code.
-
-## Effects and hardware
-
-Use Colour loop to step through seven colours. Keep the phone pointed at the receiver. Tap Colour loop again to stop. A manual command also stops the loop. The loop stops when the app leaves the foreground.
-
-Choose the 40-key profile only for a matching remote. Its listed effects and white-light adjustments use the receiver's own commands. USB control requires a controller that exchanges data over USB and a supported protocol. Check the controller label or manual for built-in music modes.
+StripBeam uses the NEC encoder from [BeamBlaster](https://github.com/SaugatEDITH/BeamBlaster) under its [MIT license](android/LICENSE). Remote profile commands come from the [WLED IR code tables](https://github.com/wled/WLED/blob/main/wled00/ir_codes.h).

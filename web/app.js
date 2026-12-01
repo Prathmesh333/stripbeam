@@ -5,6 +5,16 @@ const profileSelect = byId('profile');
 const bridge = window.PlainIR;
 const hardware = capability(bridge);
 const loopButton = byId('colour-loop');
+const appearance = byId('amoled');
+try { appearance.checked = localStorage.getItem('led-appearance') !== 'graphite'; } catch {}
+function applyAppearance() {
+  document.documentElement.dataset.appearance = appearance.checked ? 'black' : 'graphite';
+}
+appearance.addEventListener('change', () => {
+  applyAppearance();
+  try { localStorage.setItem('led-appearance', appearance.checked ? 'black' : 'graphite'); } catch {}
+});
+applyAppearance();
 document.documentElement.classList.toggle('native-remote', Boolean(bridge));
 const labels = {
   on: 'On', off: 'Off', darker: 'Decrease brightness', brighter: 'Increase brightness',

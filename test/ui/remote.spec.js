@@ -6,7 +6,7 @@ test('browser shows remote controls and remembers the chosen profile', async ({ 
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Plain LED' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'StripBeam' })).toBeVisible();
   await expect(page.locator('#availability')).toHaveText('A browser cannot send infrared signals.');
   await expect(page.locator('button[data-command]')).toHaveCount(24);
   await expect(page.getByText(/light preview|last command|free \/ no ads|check IR access/i)).toHaveCount(0);
@@ -128,4 +128,21 @@ test('colour loop spends tall-screen space and stops when the app pauses', async
   await expect(loop).toHaveAttribute('aria-pressed', 'false');
   await page.clock.fastForward(5000);
   expect(await page.evaluate(() => window.sentCodes.slice(2))).toEqual(['00F720DF', '00F740BF']);
+});
+
+test('AMOLED starts black and remembers a switch to graphite', async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 845 });
+  await page.goto('/');
+  const appearance = page.getByRole('switch', { name: 'AMOLED black' });
+  const root = page.locator('html');
+  await expect(appearance).toBeChecked();
+  await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(command(page, 'red')).toHaveCSS('background-image', /linear-gradient/);
+  await appearance.focus();
+  await page.keyboard.press('Space');
+  await expect(root).toHaveCSS('background-color', 'rgb(19, 23, 27)');
+  await page.reload();
+  await expect(appearance).not.toBeChecked();
+  await appearance.check();
+  await expect(root).toHaveCSS('background-color', 'rgb(0, 0, 0)');
 });

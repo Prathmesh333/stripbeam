@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111419">
-  <title>Plain LED</title>
+  <title>StripBeam – LED Strip Remote</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
 </head>
@@ -12,7 +12,7 @@
   <main>
     <header>
       <img class="mark" src="logo.svg" alt="" width="40" height="40">
-      <h1>Plain LED</h1>
+      <h1>StripBeam</h1>
       <div class="profile-field">
         <select id="profile" aria-label="Remote profile"></select>
         <span aria-hidden="true"></span>
@@ -42,6 +42,7 @@
       <div id="extras" class="grid effects"></div>
     </details>
     <p id="error" class="notice error" role="alert" hidden></p>
+    <footer class="appearance"><label for="amoled">AMOLED black</label><input id="amoled" type="checkbox" role="switch" checked></footer>
     <p id="feedback" class="sr-only" role="status"></p>
   </main>
   <script type="module" src="app.js"></script>

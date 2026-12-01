@@ -1,0 +1,20 @@
+node_modules/
+.playwright-cli/
+upstream/
+studio-download-page.html
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+artifacts/
+test-results/
+playwright-report/
+
+# Local IDE data and inspection notes
+android/.idea/
+BINARY_INSPECTION.md
+WORK_LOG.md
+*.jks
+*.keystore
+.env
+.env.*

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111419">
+  <title>Plain LED</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+</head>
+<body>
+  <main>
+    <header>
+      <img class="mark" src="logo.svg" alt="" width="40" height="40">
+      <h1>Plain LED</h1>
+      <div class="profile-field">
+        <select id="profile" aria-label="Remote profile"></select>
+        <span aria-hidden="true"></span>
+      </div>
+    </header>
+    <p id="availability" class="notice" hidden></p>
+    <section class="essentials" aria-label="Power and brightness">
+      <div id="power" class="power"></div>
+      <div class="brightness">
+        <h2>Brightness</h2>
+        <div id="brightness" class="brightness-keys"></div>
+      </div>
+    </section>
+    <section aria-labelledby="colour-heading">
+      <h2 id="colour-heading">Colours</h2>
+      <div id="colours" class="grid colours"></div>
+    </section>
+    <section aria-labelledby="effect-heading">
+      <h2 id="effect-heading">Effects</h2>
+      <div id="effects" class="grid effects"></div>
+      <button id="colour-loop" class="key loop" type="button" aria-pressed="false">
+        <span>Colour loop</span><span class="loop-state" aria-hidden="true">Start</span>
+      </button>
+    </section>
+    <details id="advanced" hidden>
+      <summary>More controls</summary>
+      <div id="extras" class="grid effects"></div>
+    </details>
+    <p id="error" class="notice error" role="alert" hidden></p>
+    <p id="feedback" class="sr-only" role="status"></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
